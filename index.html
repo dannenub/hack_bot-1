@@ -2,73 +2,70 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Predictor — Aviator / Mines / Penalty (XOF, Côte d'Ivoire)</title>
   <style>
     :root{--bg:#071322;--card:#071827;--accent:#0ea5e9;--accent-2:#06b6d4;--muted:#9fb4c8}
     *{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial}
-    body{margin:0;min-height:100vh;background:linear-gradient(180deg,#031024,#071322);color:#e6f2f8;display:flex;align-items:center;justify-content:center;padding:12px}
-    .app{width:1040px;max-width:100%;border-radius:14px;padding:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent), var(--card);box-shadow:0 12px 40px rgba(2,6,23,0.7)}
-    .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
-    .brand{display:flex;gap:12px;align-items:center}
-    .logo{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
-    .title{font-size:20px}
-    .sub{color:var(--muted);font-size:13px}
+    body{margin:0;min-height:100vh;background:linear-gradient(180deg,#031024,#071322);color:#e6f2f8;display:flex;align-items:center;justify-content:center;padding:18px}
+    .app{width:1040px;max-width:100%;border-radius:14px;padding:20px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent), var(--card);box-shadow:0 12px 40px rgba(2,6,23,0.7)}
+    .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+    .title{font-size:22px}
+    .sub{color:var(--muted);font-size:14px}
 
-    /* Tabs */
-    .tabs-wrap{display:flex;flex-direction:column;gap:6px}
-    .tabs{display:flex;gap:8px;flex-wrap:wrap;padding:6px;border-radius:12px}
-    .tab{flex:1;text-align:center;padding:10px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,0.05);cursor:pointer;color:var(--muted);font-size:15px}
+    .tabs-wrap{display:flex;flex-direction:column;gap:8px}
+    .tabs{display:flex;gap:10px;flex-wrap:wrap;background:transparent;padding:8px;border-radius:12px;margin-top:6px}
+    .tab{flex:1;text-align:center;padding:12px 18px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,0.03);cursor:pointer;color:var(--muted);display:flex;gap:10px;align-items:center;justify-content:center;font-size:16px}
     .tab.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#04203b;font-weight:800}
-    .tab-hint{color:var(--muted);font-size:13px;padding:0 6px}
+    .tab-hint{color:var(--muted);font-size:14px;padding:0 8px}
 
-    .grid{display:grid;grid-template-columns:1fr 340px;gap:14px;margin-top:12px}
-    .card{background:rgba(255,255,255,0.02);padding:14px;border-radius:12px}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:16px;margin-top:12px}
+    .card{background:rgba(255,255,255,0.02);padding:16px;border-radius:12px}
     .games{display:flex;gap:12px;flex-direction:column}
-    .game{padding:12px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)}
-    h3{margin:0 0 8px 0;font-size:17px}
+    .game{padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)}
+    h3{margin:0 0 10px 0;font-size:18px}
     input, select, button{font-family:inherit}
-    input, select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:10px;color:inherit;width:100%;font-size:15px}
-    button{background:var(--accent);border:0;padding:12px;border-radius:10px;color:#04203b;cursor:pointer;font-weight:800;font-size:15px;width:100%}
+    input, select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:10px;color:inherit;width:100%;font-size:16px}
+    button{background:var(--accent);border:0;padding:12px 14px;border-radius:10px;color:#04203b;cursor:pointer;font-weight:800;font-size:16px;width:100%}
     button:active{transform:scale(0.98)}
     .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
-    .small{font-size:14px;color:var(--muted)}
-    .history{max-height:200px;overflow:auto;margin-top:8px}
-    .row{display:flex;flex-direction:column;gap:4px;padding:8px;border-bottom:1px dashed rgba(255,255,255,0.02);font-size:14px}
-    .badge{padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.03);font-size:12px}
+    .small{font-size:15px;color:var(--muted)}
+    .history{max-height:260px;overflow:auto;margin-top:10px}
+    .row{display:flex;flex-direction:column;gap:6px;padding:10px;border-bottom:1px dashed rgba(255,255,255,0.02);font-size:15px}
+    .trust{display:flex;gap:8px;align-items:center;margin-top:10px}
+    .badge{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.03);font-size:13px}
 
-    /* Mines grid */
-    .mines-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;justify-content:center;margin-top:12px}
-    .cell{aspect-ratio:1/1;border-radius:10px;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity 1s ease, background 0.3s;font-size:20px}
+    .mines-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;justify-content:center;margin-top:14px}
+    .cell{aspect-ratio:1/1;border-radius:10px;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity 1s ease, background 0.3s}
     .cell.mark{background:linear-gradient(180deg,#10b981,#059669);color:#021012;font-weight:900}
 
-    /* Penalty - goal layout */
-    .penalty-area{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:12px}
-    .pen-row{display:flex;gap:20%;width:100%;justify-content:center}
+    .penalty-area{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:14px}
+    .pen-row{display:flex;gap:20px;width:100%;justify-content:center}
     .pen-center{display:flex;justify-content:center;width:100%}
-    .circle{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center;font-weight:900;cursor:pointer;font-size:28px;transition:opacity 1s ease, transform 0.4s}
+    .circle{width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center;font-weight:900;cursor:pointer;font-size:28px;transition:opacity 1s ease, transform 0.4s}
     .circle.win{background:linear-gradient(180deg,#10b981,#059669);color:#021012;animation:pulse 1s infinite}
-
     @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
 
-    .ref a{color:var(--accent);font-weight:900;text-decoration:none;font-size:15px}
+    .ref a{color:var(--accent);font-weight:900;text-decoration:none;font-size:16px}
 
-    /* Mobile adjustments */
     @media(max-width:768px){
-      body{padding:8px}
-      .grid{grid-template-columns:1fr;gap:12px}
-      .header{flex-direction:column;align-items:flex-start}
+      body{padding:10px}
+      .app{padding:14px}
+      .grid{grid-template-columns:1fr}
+      .logo{width:56px;height:56px;font-size:16px}
       .title{font-size:18px}
-      .logo{width:54px;height:54px;font-size:18px}
-      .circle{width:60px;height:60px;font-size:24px}
-      .cell{font-size:18px}
-      button{font-size:14px}
+      .tabs{flex-direction:column}
+      .tab{font-size:14px;padding:10px}
+      .circle{width:64px;height:64px;font-size:20px}
+      .cell{width:100%;height:auto;aspect-ratio:1/1}
+      button{font-size:15px;padding:10px}
+      h3{font-size:16px}
     }
   </style>
 </head>
 <body>
-  <div class="app" role="application">
-    <!-- остальной код и скрипты остаются без изменений -->
-  </div>
+  <!-- оставляем весь твой HTML и JS без изменений -->
 </body>
 </html>
