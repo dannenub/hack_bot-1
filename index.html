@@ -54,11 +54,34 @@
 
     .ref a{color:var(--accent);font-weight:900;text-decoration:none;font-size:16px}
 
-    @media(max-width:1000px){
+        @media(max-width:1000px){
       .grid{grid-template-columns:1fr}
       .logo{width:64px;height:64px}
       .circle{width:72px;height:72px;font-size:22px}
       .cell{width:62px;height:62px}
+      button{width:100%}
+    }
+
+    @media(max-width:600px){
+      body{padding:10px}
+      .title{font-size:18px}
+      .sub{font-size:12px}
+      .tabs{flex-wrap:wrap;gap:6px}
+      .tab{flex:1;text-align:center;padding:10px}
+      .mines-grid{grid-template-columns:repeat(5,1fr);gap:8px}
+      .cell{width:50px;height:50px}
+      .circle{width:64px;height:64px;font-size:20px}
+      h3{font-size:16px}
+      input,button{font-size:15px}
+    }
+
+    @media(max-width:400px){
+      .logo{width:52px;height:52px;font-size:16px}
+      .title{font-size:16px}
+      .circle{width:56px;height:56px;font-size:18px}
+      .cell{width:44px;height:44px}
+      .tab{font-size:14px;padding:8px}
+      input,button{font-size:14px}
     }
   </style>
 </head>
