@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Predictor — Aviator / Mines / Penalty (XOF, Côte d'Ivoire)</title>
+  <style>
+    :root{--bg:#071322;--card:#071827;--accent:#0ea5e9;--accent-2:#06b6d4;--muted:#9fb4c8}
+    *{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial}
+    body{margin:0;min-height:100vh;background:linear-gradient(180deg,#031024,#071322);color:#e6f2f8;display:flex;align-items:center;justify-content:center;padding:18px}
+    .app{width:1040px;max-width:100%;border-radius:14px;padding:20px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent), var(--card);box-shadow:0 12px 40px rgba(2,6,23,0.7)}
+    .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+    .title{font-size:22px}
+    .sub{color:var(--muted);font-size:14px}
+
+    /* Tabs */
+    .tabs-wrap{display:flex;flex-direction:column;gap:8px}
+    .tabs{display:flex;gap:10px;background:transparent;padding:8px;border-radius:12px;margin-top:6px}
+    .tab{padding:12px 18px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,0.03);cursor:pointer;color:var(--muted);display:flex;gap:10px;align-items:center;font-size:16px}
+    .tab.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#04203b;font-weight:800}
+    .tab-hint{color:var(--muted);font-size:14px;padding:0 8px}
+
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:16px;margin-top:12px}
+    .card{background:rgba(255,255,255,0.02);padding:16px;border-radius:12px}
+    .games{display:flex;gap:12px;flex-direction:column}
+    .game{padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)}
+    h3{margin:0 0 10px 0;font-size:18px}
+    input, select, button{font-family:inherit}
+    input, select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:10px;color:inherit;width:100%;font-size:16px}
+    button{background:var(--accent);border:0;padding:12px 14px;border-radius:10px;color:#04203b;cursor:pointer;font-weight:800;font-size:16px}
+    button:active{transform:scale(0.98)}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .small{font-size:15px;color:var(--muted)}
+    .history{max-height:260px;overflow:auto;margin-top:10px}
+    .row{display:flex;justify-content:space-between;padding:10px;border-bottom:1px dashed rgba(255,255,255,0.02);font-size:15px}
+    .trust{display:flex;gap:8px;align-items:center;margin-top:10px}
+    .badge{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.03);font-size:13px}
+
+    /* Mines grid */
+    .mines-grid{display:grid;grid-template-columns:repeat(5,76px);gap:12px;justify-content:center;margin-top:14px}
+    .cell{width:76px;height:76px;border-radius:10px;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity 1s ease, background 0.3s}
+    .cell.mark{background:linear-gradient(180deg,#10b981,#059669);color:#021012;font-weight:900}
+
+    /* Penalty - goal layout */
+    .penalty-area{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:14px}
+    .pen-row{display:flex;gap:120px;width:100%;justify-content:center}
+    .pen-center{display:flex;justify-content:center;width:100%}
+    .circle{width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center;font-weight:900;cursor:pointer;font-size:34px;transition:opacity 1s ease, transform 0.4s}
+    .circle.win{background:linear-gradient(180deg,#10b981,#059669);color:#021012;animation:pulse 1s infinite}
+
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+    .ref a{color:var(--accent);font-weight:900;text-decoration:none;font-size:16px}
+
+    @media(max-width:1000px){
+      .grid{grid-template-columns:1fr}
+      .logo{width:64px;height:64px}
+      .circle{width:72px;height:72px;font-size:22px}
+      .cell{width:62px;height:62px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app" role="application">
+    <div class="header">
+      <div class="brand">
+        <div class="logo">HB</div>
+        <div>
+          <div class="title">HackBot — Predictor</div>
+          <div class="sub">Target: Côte d'Ivoire · Currency: XOF</div>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="small">Support Telegram</div>
+        <div style="font-weight:900;font-size:16px"><a id="tgLink" href="https://t.me/JosephBoub_hackbot" target="_blank" rel="noopener noreferrer">t.me/JosephBoub_hackbot</a></div>
+      </div>
+    </div>
+
+    <div class="tabs-wrap">
+      <div class="tabs">
+        <div class="tab active" data-tab="aviator">✈️ <span style="font-weight:800">Aviator</span></div>
+        <div class="tab" data-tab="mines">💣 <span style="font-weight:800">Mines</span></div>
+        <div class="tab" data-tab="penalty">⚽️ <span style="font-weight:800">Penalty</span></div>
+      </div>
+      <div id="tabHint" class="tab-hint">Get your predicted multiplier</div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="small">Welcome</div>
+              <div style="font-size:22px;font-weight:900">Aviator · Mines · Penalty — predictors</div>
+            </div>
+            <div style="text-align:right">
+              <div class="small">Promo code</div>
+              <div style="font-weight:900;font-size:18px">DAN55</div>
+            </div>
+          </div>
+
+          <div class="games" style="margin-top:14px">
+            <!-- Aviator panel -->
+            <div class="game" id="panel-aviator">
+              <h3>✈️ Aviator — Predictor</h3>
+              <div class="small">Enter your stake (XOF)</div>
+              <input id="aviBet" type="number" min="1" value="100" />
+              <div style="display:flex;gap:10px;margin-top:10px">
+                <button id="aviGen">Generate Signal</button>
+                <button class="ghost" id="aviClear">Clear</button>
+              </div>
+              <div class="small" style="margin-top:10px">Recommended multiplier: <strong id="aviMul">—</strong></div>
+              <div class="small">Potential win: <strong id="aviWin">— XOF</strong></div>
+            </div>
+
+            <!-- Mines panel -->
+            <div class="game" id="panel-mines" style="display:none">
+              <h3>💣 Mines — Predictor</h3>
+              <div class="small">Safe spots are revealed</div>
+              <div class="mines-grid" id="minesGrid"></div>
+              <div style="display:flex;gap:10px;margin-top:10px">
+                <button id="minesGen">🔮 Predict</button>
+                <button class="ghost" id="minesClear">Clear</button>
+              </div>
+              <div class="small" style="margin-top:10px">Marked: <span id="minesMarked">—</span></div>
+            </div>
+
+            <!-- Penalty panel (goal) -->
+            <div class="game" id="panel-penalty" style="display:none">
+              <h3>⚽️ Penalty — Predictor</h3>
+              <div class="small">One target is always chosen at random</div>
+              <div class="penalty-area" id="penaltyArea">
+                <div class="pen-row">
+                  <div class="circle" id="penTopLeft">🎯</div>
+                  <div class="circle" id="penTopRight">🎯</div>
+                </div>
+                <div class="pen-row pen-center">
+                  <div class="circle" id="penCenter">🎯</div>
+                </div>
+                <div class="pen-row">
+                  <div class="circle" id="penBottomLeft">🎯</div>
+                  <div class="circle" id="penBottomRight">🎯</div>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:10px;margin-top:10px">
+                <button id="penGen">🔮 Predict</button>
+                <button class="ghost" id="penClear">Clear</button>
+              </div>
+              <div class="small" style="margin-top:10px">Result: <strong id="penResult">—</strong></div>
+            </div>
+
+          </div>
+
+          <div class="ref" style="margin-top:12px">
+            <div class="small">Play / Register (referral): <a id="refLink" href="https://mqzegh.top/2peu?p=%2Fregistration%2F&s1=dan" target="_blank" rel="noopener noreferrer">▶️ Play here</a></div>
+          </div>
+
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="small">User reviews</div>
+            <div class="small">Latest</div>
+          </div>
+          <div class="history" id="reviews">
+            <div class="row"><div style="font-weight:900">CR — Carlos R.</div><div>"With 50 XOF I got 540 XOF in one night."</div></div>
+            <div class="row"><div style="font-weight:900">VM — Valeria M.</div><div>"Mines marked safe tiles — great help."</div></div>
+            <div class="row"><div style="font-weight:900">DA — Dieudonné A.</div><div>"Penalty helped me choose angle."</div></div>
+          </div>
+        </div>
+
+      </div>
+
+      <aside>
+        <div class="card" style="margin-top:14px">
+          <div style="font-weight:900;font-size:15px">Quick instructions</div>
+          <ol class="small">
+            <li>Select the predictor (Aviator / Mines / Penalty).</li>
+            <li>Enter your stake in XOF and press Generate / Predict.</li>
+            <li>Use Promo: DAN55.</li>
+            <li>For support: <a id="tgLink2" href="https://t.me/JosephBoub_hackbot" target="_blank" rel="noopener noreferrer">Telegram</a>.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+
+    <footer style="margin-top:14px;color:var(--muted);font-size:14px">© Predictor — адаптирован для Кот-д’Ивуара. Отзывы показаны как примеры для предварительного просмотра интерфейса.</footer>
+  </div>
+
+  <script>
+    // Tabs behaviour
+    const hints = { aviator: 'Get your predicted multiplier', mines: 'Safe spots are revealed', penalty: 'One target is always chosen at random' };
+    document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      const tab = t.dataset.tab;
+      document.getElementById('panel-aviator').style.display = (tab==='aviator')? 'block':'none';
+      document.getElementById('panel-mines').style.display = (tab==='mines')? 'block':'none';
+      document.getElementById('panel-penalty').style.display = (tab==='penalty')? 'block':'none';
+      document.getElementById('tabHint').textContent = hints[tab];
+    }));
+
+    // Aviator
+    document.getElementById('aviGen').addEventListener('click', ()=>{
+      const bet = Number(document.getElementById('aviBet').value) || 0;
+      const mul = (Math.random()*8 + 1).toFixed(2);
+      document.getElementById('aviMul').textContent = mul + 'x';
+      document.getElementById('aviWin').textContent = Math.floor(bet * mul) + ' XOF';
+    });
+    document.getElementById('aviClear').addEventListener('click', ()=>{ document.getElementById('aviMul').textContent='—'; document.getElementById('aviWin').textContent='— XOF'; });
+
+    // Mines: create grid and manage timeouts
+    const minesGrid = document.getElementById('minesGrid');
+    const minesTimeouts = new Map(); // idx -> timeoutId
+    function updateMinesMarked(){
+      const count = Array.from(minesGrid.children).filter(c=>c.classList.contains('mark')).length;
+      document.getElementById('minesMarked').textContent = count? count : '—';
+    }
+    for(let i=0;i<25;i++){
+      const c = document.createElement('div'); c.className='cell'; c.dataset.idx = i; c.addEventListener('click', ()=>{
+        if(c.classList.contains('mark')){ clearMinesMark(i); } else { setMinesMark(i); }
+      }); minesGrid.appendChild(c);
+    }
+    function setMinesMark(i){
+      const cell = minesGrid.children[i];
+      cell.classList.add('mark');
+      cell.style.opacity = '1';
+      // clear existing timeout if any
+      if(minesTimeouts.has(i)) clearTimeout(minesTimeouts.get(i));
+      const t = setTimeout(()=> fadeRemoveMinesMark(i), 60000);
+      minesTimeouts.set(i,t);
+      updateMinesMarked();
+    }
+    function fadeRemoveMinesMark(i){
+      const cell = minesGrid.children[i];
+      cell.style.transition = 'opacity 1s ease';
+      cell.style.opacity = '0';
+      setTimeout(()=>{ cell.classList.remove('mark'); cell.style.opacity='1'; cell.style.transition=''; minesTimeouts.delete(i); updateMinesMarked(); }, 1000);
+    }
+    function clearMinesMark(i){
+      const cell = minesGrid.children[i];
+      if(minesTimeouts.has(i)){ clearTimeout(minesTimeouts.get(i)); minesTimeouts.delete(i); }
+      cell.classList.remove('mark'); cell.style.opacity='1'; updateMinesMarked();
+    }
+    document.getElementById('minesGen').addEventListener('click', ()=>{
+      // clear previous
+      document.querySelectorAll('.mines-grid .cell').forEach((c,idx)=>{ if(c.classList.contains('mark')){ clearMinesMark(idx); } });
+      const n = Math.floor(Math.random()*5)+2; // 2..6
+      const chosen = new Set();
+      while(chosen.size < n){ chosen.add(Math.floor(Math.random()*25)); }
+      chosen.forEach(i=> setMinesMark(i));
+    });
+    document.getElementById('minesClear').addEventListener('click', ()=>{
+      document.querySelectorAll('.mines-grid .cell').forEach((c,idx)=>{ clearMinesMark(idx); });
+      document.getElementById('minesMarked').textContent='—';
+    });
+
+    // Penalty
+    const penaltyIds = ['penTopLeft','penTopRight','penCenter','penBottomLeft','penBottomRight'];
+    const penaltyNames = ['Top-left','Top-right','Center','Bottom-left','Bottom-right'];
+    const penaltyEls = penaltyIds.map(id=>document.getElementById(id));
+    const penaltyTimeouts = new Map();
+
+    penaltyEls.forEach((el,idx)=>{
+      el.addEventListener('click', ()=>{
+        if(el.classList.contains('win')){
+          // clear
+          clearPenaltyMark(idx);
+          document.getElementById('penResult').textContent = '—';
+        } else {
+          // set manual
+          setPenaltyMark(idx);
+          document.getElementById('penResult').textContent = penaltyNames[idx] + ' (manual)';
+        }
+      });
+    });
+    function setPenaltyMark(idx){
+      // clear existing
+      penaltyEls.forEach((e,i)=>{ if(e.classList.contains('win')) clearPenaltyMark(i); });
+      const el = penaltyEls[idx];
+      el.classList.add('win'); el.style.opacity='1';
+      if(penaltyTimeouts.has(idx)) clearTimeout(penaltyTimeouts.get(idx));
+      const t = setTimeout(()=> fadeRemovePenalty(idx), 60000);
+      penaltyTimeouts.set(idx,t);
+    }
+    function fadeRemovePenalty(idx){
+      const el = penaltyEls[idx];
+      el.style.transition = 'opacity 1s ease'; el.style.opacity='0';
+      setTimeout(()=>{ el.classList.remove('win'); el.style.opacity='1'; el.style.transition=''; penaltyTimeouts.delete(idx); if(document.getElementById('penResult').textContent !== '—') document.getElementById('penResult').textContent = '—'; }, 1000);
+    }
+    function clearPenaltyMark(idx){
+      const el = penaltyEls[idx];
+      if(penaltyTimeouts.has(idx)){ clearTimeout(penaltyTimeouts.get(idx)); penaltyTimeouts.delete(idx); }
+      el.classList.remove('win'); el.style.opacity='1';
+    }
+    document.getElementById('penGen').addEventListener('click', ()=>{
+      // clear all
+      penaltyEls.forEach((e,i)=> clearPenaltyMark(i));
+      const choiceIdx = Math.floor(Math.random()*penaltyEls.length);
+      setPenaltyMark(choiceIdx);
+      document.getElementById('penResult').textContent = penaltyNames[choiceIdx] + ' is likely safe';
+    });
+    document.getElementById('penClear').addEventListener('click', ()=>{
+      penaltyEls.forEach((e,i)=> clearPenaltyMark(i));
+      document.getElementById('penResult').textContent='—';
+    });
+
+    // Links
+    document.getElementById('refLink').href = 'https://mqzegh.top/2peu?p=%2Fregistration%2F&s1=dan';
+    document.getElementById('tgLink').href = 'https://t.me/JosephBoub_hackbot';
+    document.getElementById('tgLink2').href = 'https://t.me/JosephBoub_hackbot';
+
+    // Initialize: ensure tab visibility
+    (function init(){
+      // show aviator by default
+      document.getElementById('panel-aviator').style.display = 'block';
+      document.getElementById('panel-mines').style.display = 'none';
+      document.getElementById('panel-penalty').style.display = 'none';
+    })();
+  </script>
+</body>
+</html>
